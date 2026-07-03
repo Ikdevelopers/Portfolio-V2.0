@@ -1,0 +1,42 @@
+export const PROJECTS = [
+  {
+    id: 1,
+    slug: 'nova-studio',
+    title: 'Nova Studio',
+    category: 'Branding / Web',
+    year: '2025',
+    summary: 'A bold identity and site rebuild for a creative studio.',
+  },
+  {
+    id: 2,
+    slug: 'pulse-finance',
+    title: 'Pulse Finance',
+    category: 'Product Design',
+    year: '2024',
+    summary: 'Simplifying complex financial data into a clean dashboard experience.',
+  },
+  {
+    id: 3,
+    slug: 'aether-labs',
+    title: 'Aether Labs',
+    category: 'Web Development',
+    year: '2024',
+    summary: 'A high-performance marketing site with real-time 3D visuals.',
+  },
+  {
+    id: 4,
+    slug: 'lumen-goods',
+    title: 'Lumen Goods',
+    category: 'E-commerce',
+    year: '2023',
+    summary: 'A minimal, conversion-focused storefront for a lighting brand.',
+  },
+  {
+    id: 5,
+    slug: 'kernel-os',
+    title: 'Kernel OS',
+    category: 'Product Design',
+    year: '2023',
+    summary: 'Design system and UI for a developer-focused operating layer.',
+  },
+]

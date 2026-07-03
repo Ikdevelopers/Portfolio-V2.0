@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-neutral-950 text-neutral-100 font-sans antialiased;
+  }
+}
+
+/* Prevent flash of unstyled content during GSAP entrance animations */
+.gsap-hidden {
+  visibility: hidden;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Oversized, cinematic display sizes — fluid via clamp() */
+  --font-size-display-xl: clamp(3.5rem, 9vw, 9rem);
+  --font-size-display-lg: clamp(2.75rem, 6vw, 6rem);
+  --font-size-display-md: clamp(2rem, 4vw, 3.5rem);
+
+  --color-bg: #05050a;
+  --color-bg-elevated: #0c0c14;
+  --color-fg: #f5f5f5;
+  --color-muted: #8a8a94;
+  --color-accent: #d6ff3f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+}
+
+.gsap-hidden {
+  visibility: hidden;
+}
+
+/* Utility for the sliding-text hover effect */
+.link-hover-mask {
+  overflow: hidden;
+  display: inline-block;
+  position: relative;
+}
