@@ -6,6 +6,7 @@ import { gsap } from '../../lib/gsap'
 function CTASection() {
   const sectionRef = useRef(null)
   const btnRef = useRef(null)
+  const glowRef = useRef(null)
 
   useGSAP(
     () => {
@@ -32,17 +33,38 @@ function CTASection() {
       el.addEventListener('mousemove', handleMove)
       el.addEventListener('mouseleave', handleLeave)
 
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.to(glowRef.current, {
+          x: 40,
+          y: -30,
+          duration: 8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        })
+      })
+
       return () => {
         el.removeEventListener('mousemove', handleMove)
         el.removeEventListener('mouseleave', handleLeave)
+        mm.revert()
       }
     },
     { scope: sectionRef }
   )
 
   return (
-    <section ref={sectionRef} className="flex flex-col items-center gap-10 px-6 py-32 text-center md:px-12 md:py-48">
-      <div className="cta-content flex flex-col items-center gap-8">
+    <section
+      ref={sectionRef}
+      className="relative flex flex-col items-center gap-10 overflow-hidden px-6 py-32 text-center md:px-12 md:py-48"
+    >
+      <div
+        ref={glowRef}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-[120px]"
+      />
+
+      <div className="cta-content relative flex flex-col items-center gap-8">
         <h2 className="text-display-lg font-semibold leading-[0.95]">
           Let's build something
           <br />

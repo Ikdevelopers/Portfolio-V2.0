@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../../lib/gsap'
+// import { useLocation } from 'react-router-dom'
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'Work', path: '/Work' },
+  { label: 'Contact', path: '/contact' }
 ]
 
 // Sliding two-line hover effect (name -> duplicate slides up on hover)
@@ -86,7 +88,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const navRef = useRef(null)
   const mobileMenuRef = useRef(null)
-  const location = useLocation()
+  // const location = useLocation()
 
   // Entrance animation on mount — cinematic staggered reveal
   useGSAP(() => {
@@ -136,7 +138,7 @@ function Navbar() {
       className="fixed top-0 left-0 z-50 flex w-full items-center justify-between overflow-hidden px-6 py-6 md:px-12"
     >
       <Link to="/" className="nav-reveal text-lg font-semibold tracking-tight">
-        YourName
+        Ikrama Sattar
       </Link>
 
       {/* Desktop nav */}
