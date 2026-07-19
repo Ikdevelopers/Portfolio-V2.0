@@ -86,7 +86,7 @@ function Hero() {
 
           <div className="hero-photo-frame relative h-[52vh] overflow-hidden  rounded-3xl border border-white/10 bg-bg-elevated md:h-[68vh]">
             <img
-              src="/img/profile.png"
+              src="/img/profile-a.jpg"
               alt="Portrait — Designer & Developer"
               className="h-full w-full object-cover grayscale -scale-x-100 transition-all duration-700 ease-out hover:grayscale-0"
             />
