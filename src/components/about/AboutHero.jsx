@@ -53,7 +53,7 @@ function AboutHero() {
 
       <div className="flex justify-center md:justify-end">
         <div className="relative w-full max-w-sm">
-          <div className="about-photo-frame relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/10 bg-bg-elevated">
+          <div className="about-photo-frame relative aspect-[3/4] overflow-hidden rounded-3xl border border-[var(--color-border)] bg-bg-elevated">
             <img
               src="/img/profile-s.jpg"
               alt="Ikrama Sattar"

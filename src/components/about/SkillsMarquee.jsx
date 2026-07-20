@@ -31,7 +31,7 @@ function SkillsMarquee() {
     ))
 
   return (
-    <section className="overflow-hidden border-y border-white/10 py-10">
+    <section className="overflow-hidden border-y border-[var(--color-border)] py-10">
       <div ref={trackRef} className="flex w-max whitespace-nowrap">
         {renderSkills()}
         {renderSkills()}

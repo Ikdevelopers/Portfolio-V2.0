@@ -6,7 +6,7 @@ function Contact() {
   return (
     <>
       <ContactHero />
-      <section className="grid grid-cols-1 gap-16 border-t border-white/10 px-6 py-16 md:grid-cols-5 md:gap-16 md:px-12 md:py-24">
+      <section className="grid grid-cols-1 gap-16 border-t border-[var(--color-border)] px-6 py-16 md:grid-cols-5 md:gap-16 md:px-12 md:py-24">
         <div className="md:col-span-3">
           <ContactForm />
         </div>

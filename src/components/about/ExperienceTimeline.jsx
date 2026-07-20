@@ -32,11 +32,11 @@ function ExperienceTimeline() {
     <section ref={sectionRef} className="px-6 py-24 md:px-12 md:py-32">
       <h2 className="mb-12 text-display-md font-semibold">Experience</h2>
 
-      <div className="border-b border-white/10">
+      <div className="border-b border-[var(--color-border)]">
         {EXPERIENCE.map((item) => (
           <div
             key={item.id}
-            className="timeline-row group flex flex-col gap-2 border-t border-white/10 py-8 transition-colors md:flex-row md:items-center md:justify-between"
+            className="timeline-row group flex flex-col gap-2 border-t border-[var(--color-border)] py-8 transition-colors md:flex-row md:items-center md:justify-between"
           >
             <div className="flex flex-col md:flex-row md:items-center md:gap-6">
               <h3 className="text-2xl font-medium transition-colors group-hover:text-accent md:text-3xl">

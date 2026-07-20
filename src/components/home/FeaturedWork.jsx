@@ -37,7 +37,7 @@ function WorkCard({ project }) {
   }, [])
 
   return (
-    <Link to={`/work/${project.slug}`} ref={cardRef} className="work-card group block cursor-pointer border-t border-white/10 py-8">
+    <Link to={`/work/${project.slug}`} ref={cardRef} className="work-card group block cursor-pointer border-t border-[var(--color-border)] py-8">
       <div className="flex items-center justify-between gap-6">
         <div className="overflow-hidden rounded-2xl">
           <div className="work-image relative flex h-40 w-56 items-center justify-center bg-bg-elevated p-8 md:h-48 md:w-72">
@@ -87,7 +87,7 @@ function FeaturedWork() {
         </Link>
       </div>
 
-      <div className="border-b border-white/10">
+      <div className="border-b border-[var(--color-border)]">
         {featured.map((project) => (
           <WorkCard key={project.id} project={project} />
         ))}

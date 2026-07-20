@@ -90,7 +90,8 @@ function BioSection() {
         treated as one discipline.
       </p>
 
-      <div className="bio-divider mt-16 h-px w-full bg-white/10" />
+      {/* FIXED: was bg-white/10 — now uses CSS var so it flips in light mode */}
+      <div className="bio-divider mt-16 h-px w-full bg-[var(--color-border)]" />
 
       <div className="bio-stats mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 md:mt-16">
         {STATS.map((stat) => (

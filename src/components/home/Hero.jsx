@@ -71,9 +71,10 @@ function Hero() {
           >
             Start a project
           </Link>
+          {/* FIXED: was border-white/20 hover:border-white/50 — now uses CSS vars */}
           <Link
             to="/about"
-            className="inline-flex items-center rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium transition-colors hover:border-white/50"
+            className="inline-flex items-center rounded-full border border-[var(--color-border)] px-7 py-3.5 text-sm font-medium transition-colors hover:border-[var(--color-text)]"
           >
             About me
           </Link>
@@ -84,7 +85,7 @@ function Hero() {
         <div className="relative w-full max-w-sm">
           <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-accent/[0.06] blur-[100px]" />
 
-          <div className="hero-photo-frame relative h-[52vh] overflow-hidden  rounded-3xl border border-white/10 bg-bg-elevated md:h-[68vh]">
+          <div className="hero-photo-frame relative h-[52vh] overflow-hidden rounded-3xl border border-[var(--color-border)] bg-bg-elevated md:h-[68vh]">
             <img
               src="/img/profile-a.jpg"
               alt="Portrait — Designer & Developer"
@@ -96,7 +97,7 @@ function Hero() {
             <span className="hero-photo-corner absolute bottom-3 left-3 h-6 w-6 border-b-2 border-l-2 border-accent" />
             <span className="hero-photo-corner absolute bottom-3 right-3 h-6 w-6 border-b-2 border-r-2 border-accent" />
 
-            <div className="hero-photo-badge absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-bg/80 px-4 py-2 text-xs uppercase tracking-[0.15em] text-fg backdrop-blur-md">
+            <div className="hero-photo-badge absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/80 px-4 py-2 text-xs uppercase tracking-[0.15em] text-fg backdrop-blur-md">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
