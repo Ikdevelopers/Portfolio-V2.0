@@ -7,6 +7,7 @@ function CTASection() {
   const sectionRef = useRef(null)
   const btnRef = useRef(null)
   const glowRef = useRef(null)
+  const glowRef2 = useRef(null)
 
   useGSAP(
     () => {
@@ -36,12 +37,10 @@ function CTASection() {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.to(glowRef.current, {
-          x: 40,
-          y: -30,
-          duration: 8,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
+          x: 40, y: -30, duration: 8, repeat: -1, yoyo: true, ease: 'sine.inOut',
+        })
+        gsap.to(glowRef2.current, {
+          x: -30, y: 40, duration: 10, repeat: -1, yoyo: true, ease: 'sine.inOut',
         })
       })
 
@@ -59,25 +58,46 @@ function CTASection() {
       ref={sectionRef}
       className="relative flex flex-col items-center gap-10 overflow-hidden px-6 py-32 text-center md:px-12 md:py-48"
     >
+      {/* Two-layer glow */}
       <div
         ref={glowRef}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.08] blur-[130px]"
+      />
+      <div
+        ref={glowRef2}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.12] blur-[80px]"
       />
 
-      <div className="cta-content relative flex flex-col items-center gap-8">
-        <h2 className="text-display-lg font-semibold leading-[0.95]">
+      <div className="cta-content relative flex flex-col items-center gap-10">
+
+        {/* Eyebrow tag */}
+        <p className="hero-sub mb-4 overflow-hidden text-2xl uppercase tracking-[0.3em] text-accent">
+          Let's collaborate
+        </p>
+
+        {/* Main heading */}
+        <h2 className="hero-heading font-semibold leading-[0.9] tracking-tight" style={{ fontSize: 'clamp(2rem, 5vw, 6rem)' }}>
           Let's build something
           <br />
-          worth talking about.
+          <span className="border-2 border-accent px-4 py-1 inline-block">
+            worth talking about.
+          </span>
         </h2>
 
-        <Link
-          to="/contact"
+        {/* Gradient border CTA button */}
+        <div
           ref={btnRef}
-          className="inline-flex items-center rounded-full bg-fg px-10 py-5 text-base font-medium text-bg transition-colors hover:bg-accent"
+          className="rounded-full p-[1.5px] cursor-pointer"
+          style={{ background: 'var(--gradient-accent)' }}
         >
-          Get in touch
-        </Link>
+          <Link
+            to="/contact"
+            className="inline-flex items-center rounded-full bg-bg px-10 py-5 text-xl font-medium text-fg transition-colors hover:bg-accent hover:text-bg"
+          >
+            Get in touch →
+          </Link>
+        </div>
+
       </div>
     </section>
   )

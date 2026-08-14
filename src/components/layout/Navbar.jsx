@@ -141,14 +141,32 @@ function Navbar() {
         Ikrama Sattar
       </Link>
 
-      {/* Desktop nav */}
-      <nav className="hidden items-center gap-10 md:flex">
-        {NAV_LINKS.map((link) => (
-          <div className="nav-reveal relative" key={link.path}>
-            <HoverLink to={link.path}>{link.label}</HoverLink>
-          </div>
-        ))}
-      </nav>
+      {/* Desktop nav — pill with glass + radial gradient border */}
+      <div className="nav-reveal relative hidden md:block">
+        {/* Gradient border wrapper */}
+        <div
+          className="rounded-2xl p-[1px]"
+          style={{
+            background: 'radial-gradient(ellipse at top center, var(--color-accent) 0%, #2a2a2a 60%)',
+          }}
+        >
+          {/* Glass pill */}
+          <nav
+            className="flex items-center gap-8 rounded-2xl px-8 py-3"
+            style={{
+              background: 'rgba(10,10,10,0.85)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+            }}
+          >
+            {NAV_LINKS.map((link) => (
+              <div className="relative" key={link.path}>
+                <HoverLink to={link.path}>{link.label}</HoverLink>
+              </div>
+            ))}
+          </nav>
+        </div>
+      </div>
 
       <div className="nav-reveal">
         <MagneticButton to="/contact">Let's Talk</MagneticButton>
@@ -161,14 +179,12 @@ function Navbar() {
         aria-label="Toggle menu"
       >
         <span
-          className={`h-[1.5px] w-6 bg-fg transition-transform duration-300 ${
-            menuOpen ? 'translate-y-[3.5px] rotate-45' : ''
-          }`}
+          className={`h-[1.5px] w-6 bg-fg transition-transform duration-300 ${menuOpen ? 'translate-y-[3.5px] rotate-45' : ''
+            }`}
         />
         <span
-          className={`h-[1.5px] w-6 bg-fg transition-transform duration-300 ${
-            menuOpen ? '-translate-y-[3.5px] -rotate-45' : ''
-          }`}
+          className={`h-[1.5px] w-6 bg-fg transition-transform duration-300 ${menuOpen ? '-translate-y-[3.5px] -rotate-45' : ''
+            }`}
         />
       </button>
 

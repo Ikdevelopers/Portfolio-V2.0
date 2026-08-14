@@ -22,12 +22,28 @@
   --font-size-display-xl: clamp(3.5rem, 9vw, 9rem);
   --font-size-display-lg: clamp(2.75rem, 6vw, 6rem);
   --font-size-display-md: clamp(2rem, 4vw, 3.5rem);
+  --font-size-display-sm: 0.875rem; /* NEW: for eyebrow/label text */
+
+  /* NEW: weight contrast for mixed-weight headings */
+  --font-weight-display-light: 300;
+  --font-weight-display-bold: 700;
 
   --color-bg: #05050a;
   --color-bg-elevated: #0c0c14;
   --color-fg: #f5f5f5;
   --color-muted: #8a8a94;
-  --color-accent: #d6ff3f;
+
+  /* FIX: previously undefined, referenced in WorkGrid.jsx */
+  --color-border: #1f1f28;
+  --color-text: var(--color-fg);
+  --color-text-muted: var(--color-muted);
+
+  /* Accent: lime → orange, plus supporting tint */
+  --color-accent: #E8470A;
+  --color-accent-light: #FF8A5C;
+
+  /* NEW: gradient token for text-fill / borders */
+  --gradient-accent: linear-gradient(135deg, #E8470A 0%, #FF8A5C 100%);
 }
 
 @layer base {
