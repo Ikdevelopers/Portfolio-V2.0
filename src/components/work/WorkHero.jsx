@@ -29,10 +29,10 @@ function WorkHero() {
 
   return (
     <section ref={heroRef} className="px-6 py-20 md:px-12 md:py-28">
-      <p className="work-eyebrow mb-4 overflow-hidden text-sm uppercase tracking-[0.3em] text-muted">
+      <p className="hero-sub mb-4 overflow-hidden text-2xl uppercase tracking-[0.3em] text-accent">
         Selected work
       </p>
-      <h1 className="work-heading text-display-xl font-semibold leading-[0.95] tracking-tight">
+      <h1 className="hero-heading font-semibold leading-[0.9] tracking-tight" style={{ fontSize: 'clamp(2rem, 5vw, 6rem)' }}>
         A collection of
         <br />
         recent projects.

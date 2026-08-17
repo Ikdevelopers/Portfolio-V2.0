@@ -137,8 +137,8 @@ function Navbar() {
       ref={navRef}
       className="fixed top-0 left-0 z-50 flex w-full items-center justify-between overflow-hidden px-6 py-6 md:px-12"
     >
-      <Link to="/" className="nav-reveal text-lg font-semibold tracking-tight">
-        Ikrama Sattar
+      <Link to="/" className="nav-reveal text-xl font-semibold tracking-tight">
+        Ikrama.
       </Link>
 
       {/* Desktop nav — pill with glass + radial gradient border */}

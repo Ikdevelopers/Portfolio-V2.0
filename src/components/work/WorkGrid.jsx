@@ -26,7 +26,7 @@ function TechBadge({ label, accent = false }) {
 function WorkPanel({ project, index }) {
   const panelRef = useRef(null)
   const paddedIndex = String(index + 1).padStart(2, '0')
-  const isWide = index % 3 === 0
+  const isWide = false
 
   useGSAP(() => {
     const overlay = panelRef.current.querySelector('.panel-overlay')
@@ -67,7 +67,7 @@ function WorkPanel({ project, index }) {
       {/* ── Visual block ── */}
       <div className="relative overflow-hidden rounded-2xl">
         {/* Aspect-ratio wrapper */}
-        <div className={isWide ? 'aspect-[16/9] md:aspect-[16/8]' : 'aspect-[4/3]'}>
+        <div className={isWide ? 'aspect-[16/7]' : 'aspect-[4/3]'}>
           <img
             src={project.image}
             alt={project.title}
@@ -99,7 +99,7 @@ function WorkPanel({ project, index }) {
             >
               {project.title}
             </h3>
-            <p className="mt-2 max-w-md text-sm text-[var(--color-text-muted)]">
+            <p className="mt-2 max-w-md text-lg text-[var(--color-text-muted)]">
               {project.summary}
             </p>
           </div>
@@ -126,7 +126,7 @@ function WorkPanel({ project, index }) {
       {/* ── Card footer — always visible ── */}
       <div className="mt-4 flex flex-col gap-2 px-1">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-base font-medium leading-snug text-[var(--color-text)]">
+          <h3 className="text-xl font-medium leading-snug text-[var(--color-text)]">
             {project.title}
           </h3>
           <span className="shrink-0 font-mono text-xs text-[var(--color-text-muted)]">
