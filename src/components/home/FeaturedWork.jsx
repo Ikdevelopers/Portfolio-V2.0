@@ -59,7 +59,7 @@ function WorkCard({ project, index }) {
         {/* Title + category */}
         <div className="flex flex-1 flex-col gap-3">
           <p className="text-lg uppercase tracking-[0.2em] text-accent">{project.category}</p>
-          <h3 className="font-semibold leading-tight" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
+          <h3 className="font-semibold leading-tight" style={{ fontSize: 'clamp(2rem, 2.5vw, 2.75rem)' }}>
             {project.title}
           </h3>
 

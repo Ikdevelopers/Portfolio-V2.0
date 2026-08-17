@@ -23,7 +23,7 @@ function Footer() {
         <h2
           className="select-none font-bold leading-none tracking-tight text-transparent"
           style={{
-            fontSize: 'clamp(4rem, 15vw, 14rem)',
+            fontSize: 'clamp(3rem, 8vw, 7rem)',
             WebkitTextStroke: '1px var(--color-accent)',
           }}
         >

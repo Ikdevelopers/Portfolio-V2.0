@@ -138,9 +138,13 @@ function Hero() {
             <span className="h-2 w-2 rounded-full bg-accent" />
             React
           </div>
-          <div className="hero-skill-pill absolute right-[-1rem] top-[38%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+          <div className="hero-skill-pill absolute right-[-1rem] top-[42%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
             Next.js
+          </div>
+          <div className="hero-skill-pill absolute right-[-1rem] top-[8%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-accent" />
+            Express
           </div>
           <div className="hero-skill-pill absolute left-[-1rem] bottom-[28%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
@@ -153,10 +157,7 @@ function Hero() {
         </div>
       </div>
 
-      <div className="hero-scroll-cue absolute bottom-10 left-6 hidden items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted md:left-12 md:flex">
-        <span>Scroll</span>
-        <span className="hero-scroll-cue-dot flex h-8 w-px bg-muted" />
-      </div>
+     
     </section>
   )
 }
