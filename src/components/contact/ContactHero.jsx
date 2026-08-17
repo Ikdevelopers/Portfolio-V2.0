@@ -64,15 +64,10 @@ function ContactHero() {
       <div className="pointer-events-none absolute right-0 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-accent/[0.06] blur-[110px] md:right-12" />
 
       <div>
-        <p className="contact-eyebrow mb-4 overflow-hidden text-sm uppercase tracking-[0.3em] text-muted">
+        <p className="hero-sub mb-4 overflow-hidden text-2xl uppercase tracking-[0.3em] text-accent">
           Get in touch
         </p>
-        <h1 className="contact-heading text-display-xl font-semibold leading-[0.95] tracking-tight">
-          Let's start a
-          <br />
-          conversation.
-        </h1>
-        <p className="contact-sub mt-6 max-w-md text-muted">
+         <p className="intro-text max-w-5xl font-medium leading-tight" style={{ fontSize: 'clamp(1.75rem, 2vw, 3rem)' }}>
           Have a project in mind or just want to say hi? Fill out the form
           below or reach out directly — I usually respond within a day.
         </p>
