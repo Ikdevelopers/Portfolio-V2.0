@@ -64,7 +64,7 @@ function WorkPanel({ project, index }) {
       {/* ── Visual block ── */}
       <div className="relative overflow-hidden rounded-2xl">
         {/* Aspect-ratio wrapper */}
-        <div className="aspect-[16/9] md:aspect-[16/7]">
+        <div className="aspect-[16/7] md:aspect-[16/5]">
           <img
             src={project.image}
             alt={project.title}
