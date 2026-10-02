@@ -45,28 +45,34 @@ function WorkCard({ project, index }) {
       ref={cardRef}
       className="stack-card group block w-full cursor-pointer bg-[var(--color-bg)] border-t border-[var(--color-border)] py-10"
     >
-      <div className="flex items-center justify-between gap-8">
+      {/* Outer Row Layout Box */}
+      <div className="flex items-center justify-between gap-3 md:gap-8">
 
         <span className="hidden text-sm font-medium text-muted md:block">
           {String(index + 1).padStart(2, '0')}
         </span>
 
-        <div className="overflow-hidden rounded-2xl">
-          <div className="work-image relative flex h-48 w-72 items-center justify-center bg-bg-elevated p-8 md:h-64 md:w-96">
+        {/* Project Image Outer Box */}
+        <div className="shrink-0 overflow-hidden rounded-2xl">
+          <div className="work-image relative flex h-32 w-28 items-center justify-center bg-bg-elevated p-4 md:h-64 md:w-96 md:p-8">
             <ProjectVisual project={project} />
           </div>
         </div>
 
+        {/* Project Details Box */}
         <div className="flex flex-1 flex-col gap-3">
-          <p className="text-lg uppercase tracking-[0.2em] text-accent">{project.category}</p>
-          <h3 className="font-semibold leading-tight" style={{ fontSize: 'clamp(2rem, 2.5vw, 2.75rem)' }}>
+          <p className="text-xs md:text-lg uppercase tracking-[0.2em] text-accent">{project.category}</p>
+          <h3 className="font-semibold leading-tight" style={{ fontSize: 'clamp(1.1rem, 4vw, 2.75rem)' }}>
             {project.title}
           </h3>
-          <div className="mt-2 flex flex-wrap gap-2">
+
+          {/* Tech Stack Pills Container */}
+          <div className="mt-2 flex flex-wrap gap-1.5 md:gap-2">
             {project.tech.map((t) => (
+              /* Tech Stack Individual Pill Box */
               <span
                 key={t}
-                className="rounded-full border border-[var(--color-border)] px-4 py-1.5 text-base text-muted"
+                className="rounded-full border border-[var(--color-border)] px-2.5 py-1 text-xs md:px-4 md:py-1.5 md:text-base text-muted"
               >
                 {t}
               </span>

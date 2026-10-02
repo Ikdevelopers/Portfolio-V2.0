@@ -92,7 +92,7 @@ function CTASection() {
         >
           <Link
             to="/contact"
-            className="inline-flex items-center rounded-full bg-bg px-10 py-5 text-xl font-medium text-fg transition-colors hover:bg-accent hover:text-bg"
+            className="inline-flex items-center rounded-full bg-bg px-6 py-3.5 text-base md:px-10 md:py-5 md:text-xl font-medium text-fg transition-colors hover:bg-accent hover:text-bg"
           >
             Get in touch →
           </Link>

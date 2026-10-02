@@ -2,12 +2,13 @@ import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../../lib/gsap'
 import FormField from './FormField'
+import emailjs from '@emailjs/browser'
 
 function ContactForm() {
   const sectionRef = useRef(null)
   const btnRef = useRef(null)
   const successRef = useRef(null)
-  const [status, setStatus] = useState('idle') // idle | submitting | success
+  const [status, setStatus] = useState('idle')
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
   useGSAP(
@@ -47,7 +48,6 @@ function ContactForm() {
   useGSAP(
     () => {
       if (status !== 'success') return
-
       gsap.set(successRef.current, { display: 'flex' })
       gsap.fromTo(
         successRef.current,
@@ -72,8 +72,26 @@ function ContactForm() {
       yoyo: true,
       repeat: 1,
       onComplete: () => {
-        // Replace this timeout with your real submit call (API, email service, etc.)
-        setTimeout(() => setStatus('success'), 600)
+        emailjs
+          .send(
+            import.meta.env.VITE_EMAILJS_SERVICE_ID,
+            import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+            {
+              from_name: formData.name,
+              from_email: formData.email,
+              message: formData.message,
+            },
+            import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+          )
+          .then(() => {
+            setStatus('success')
+            setFormData({ name: '', email: '', message: '' })
+          })
+          .catch((err) => {
+            console.error('EmailJS error:', err)
+            setStatus('idle')
+            alert('Something went wrong. Please try again.')
+          })
       },
     })
   }

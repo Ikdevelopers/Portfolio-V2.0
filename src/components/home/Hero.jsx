@@ -84,7 +84,7 @@ function Hero() {
           </Link>
         </div>
 
-        <div className="hero-stats mt-10 flex items-center gap-8 border-t border-[var(--color-border)] pt-6">
+        <div className="hero-stats mt-10 flex items-center gap-4 md:gap-8 border-t border-[var(--color-border)] pt-6">
           <div>
             <p className="stat-number font-bold text-fg" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.25rem)' }} data-count="2">1.5</p>
             <p className="text-lg text-muted">years exp.</p>
@@ -108,7 +108,7 @@ function Hero() {
           <div className="pointer-events-none absolute -inset-16 -z-10 rounded-full bg-accent-light/[0.05] blur-[140px]" />
 
           <div
-            className="hero-photo-frame relative h-[58vh] overflow-hidden rounded-3xl bg-bg-elevated p-[1.5px] md:h-[74vh]"
+            className="hero-photo-frame relative h-[45vh] overflow-hidden rounded-3xl bg-bg-elevated p-[1.5px] md:h-[74vh]"
             style={{ backgroundImage: 'var(--gradient-accent)' }}
           >
             <div className="relative h-full w-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-bg-elevated">
@@ -134,23 +134,23 @@ function Hero() {
           </div>
 
           {/* Floating skill pills */}
-          <div className="hero-skill-pill absolute left-[-1.5rem] top-[18%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+          <div className="hero-skill-pill absolute left-[-1.5rem] top-[18%] hidden md:flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
             React
           </div>
-          <div className="hero-skill-pill absolute right-[-1rem] top-[42%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+          <div className="hero-skill-pill absolute right-[-1rem] top-[42%] hidden md:flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
             Next.js
           </div>
-          <div className="hero-skill-pill absolute right-[-1rem] top-[8%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+          <div className="hero-skill-pill absolute right-[-1rem] top-[8%] hidden md:flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
             Express
           </div>
-          <div className="hero-skill-pill absolute left-[-1rem] bottom-[28%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+          <div className="hero-skill-pill absolute left-[-1rem] bottom-[28%] hidden md:flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
             Node.js
           </div>
-          <div className="hero-skill-pill absolute right-[-1.5rem] bottom-[12%] flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
+          <div className="hero-skill-pill absolute right-[-1.5rem] bottom-[12%] hidden md:flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-bg/90 px-4 py-2 text-xs font-medium text-fg backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-accent" />
             GSAP
           </div>
