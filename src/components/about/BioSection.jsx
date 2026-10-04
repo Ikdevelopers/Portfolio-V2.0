@@ -51,7 +51,7 @@ function BioSection() {
     <section ref={sectionRef} className="px-6 py-24 md:px-12 md:py-32">
 
       {/* Quote */}
-     <p className="intro-text max-w-5xl font-medium leading-tight" style={{ fontSize: 'clamp(1.75rem, 2vw, 5rem)' }}>
+      <p className="bio-quote max-w-5xl font-medium leading-tight" style={{ fontSize: 'clamp(1.75rem, 2vw, 5rem)' }}>
         I'm a CS student & frontend dev intern who believes the best digital products happen when{' '}
         <span className="text-accent">craft and code</span> are treated as one discipline.
       </p>

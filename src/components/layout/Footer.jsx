@@ -83,9 +83,9 @@ function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="mt-16 flex flex-col gap-2 border-t border-[var(--color-border)] pt-8 md:flex-row md:items-center md:justify-between">
-        <p className="text-lg text-muted">© {new Date().getFullYear()} Ikrama Sattar. All rights reserved.</p>
-        <p className="text-lg text-muted">Built with React + GSAP</p>
+      <div className="mt-8 flex gap-2 border-t border-[var(--color-border)] pt-6 items-center justify-center">
+        <p className="text-lg text-muted text-center">© {new Date().getFullYear()} Ikrama Sattar. All rights reserved.</p>
+        
       </div>
 
     </footer>
