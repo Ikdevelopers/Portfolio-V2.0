@@ -138,7 +138,7 @@ function Navbar() {
       className="fixed top-0 left-0 z-50 flex w-full items-center justify-between overflow-hidden px-6 py-6 md:px-12"
     >
       <Link to="/" className="nav-reveal text-2xl font-semibold tracking-tight">
-        Ikrama.
+        ikDeveloper.
       </Link>
 
       {/* Desktop nav — pill with glass + radial gradient border */}

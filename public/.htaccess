@@ -1,0 +1,32 @@
+# Security Headers & SPA Rewrite for Hostinger Apache/LiteSpeed Web Server
+
+# SPA Routing Fallback to index.html (React Router support)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^index\.html$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.html [L]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    # Content Security Policy (CSP) - Report-Only Mode for Testing
+    Header set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+
+    # Protect against MIME type sniffing
+    Header set X-Content-Type-Options "nosniff"
+
+    # Prevent site framing (Clickjacking protection)
+    Header set X-Frame-Options "DENY"
+
+    # Control referrer information
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict unused browser permissions/APIs
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+    # HTTP Strict Transport Security (HSTS) - Safe baseline
+    Header set Strict-Transport-Security "max-age=31536000"
+</IfModule>

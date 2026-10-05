@@ -60,7 +60,7 @@ function AboutHero() {
             <div className="relative h-full w-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-bg-elevated">
               <img
                 src="/img/profile-s.jpg"
-                alt="Ikrama Sattar"
+                alt="ikDeveloper"
                 className="h-full w-full object-cover grayscale transition-all duration-700 ease-out hover:grayscale-0"
               />
               <span className="about-photo-corner absolute left-3 top-3 h-6 w-6 border-l-2 border-t-2 border-accent" />
@@ -70,8 +70,8 @@ function AboutHero() {
             </div>
           </div>
 
-          <p className="about-photo-caption mt-3 text-center text-lg uppercase tracking-[0.2em] text-muted md:text-right">
-            Ikrama Sattar — Lahore
+          <p className="about-photo-caption mt-3 text-center text-lg uppercase tracking-[0.2em] text-muted">
+            Ikrama Sattar — Faisalabad
           </p>
         </div>
       </div>

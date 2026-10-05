@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const SOCIAL_LINKS = [
-  { label: 'GitHub', url: 'https://github.com/Ikdevelopers' },
+  { label: 'GitHub', url: 'https://github.com/ikDevelopers' },
   { label: 'LinkedIn', url: 'https://linkedin.com/in/yourprofile' },
   { label: 'Fiverr', url: 'https://fiverr.com/yourprofile' },
   { label: 'Email', url: 'mailto:your@email.com' },
@@ -27,7 +27,7 @@ function Footer() {
             WebkitTextStroke: '1px var(--color-accent)',
           }}
         >
-          Ikrama.
+          ikDeveloper.
         </h2>
       </div>
 
@@ -84,8 +84,8 @@ function Footer() {
 
       {/* Bottom bar */}
       <div className="mt-8 flex gap-2 border-t border-[var(--color-border)] pt-6 items-center justify-center">
-        <p className="text-lg text-muted text-center">© {new Date().getFullYear()} Ikrama Sattar. All rights reserved.</p>
-        
+        <p className="text-lg text-muted text-center">© {new Date().getFullYear()} ikDeveloper. All rights reserved.</p>
+
       </div>
 
     </footer>

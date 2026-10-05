@@ -3,13 +3,17 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from '../../lib/gsap'
 import FormField from './FormField'
 import emailjs from '@emailjs/browser'
+import { validateContact } from '../../lib/validateContact'
+
+const COOLDOWN_MS = 60 * 1000 // 60 seconds rate limit
 
 function ContactForm() {
   const sectionRef = useRef(null)
   const btnRef = useRef(null)
   const successRef = useRef(null)
   const [status, setStatus] = useState('idle')
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [errorMessage, setErrorMessage] = useState('')
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' })
 
   useGSAP(
     () => {
@@ -60,10 +64,49 @@ function ContactForm() {
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    if (errorMessage) setErrorMessage('')
+  }
+
+  const checkCooldown = () => {
+    try {
+      const lastSent = localStorage.getItem('contact_form_last_sent')
+      if (lastSent && Date.now() - Number(lastSent) < COOLDOWN_MS) {
+        const remainingSec = Math.ceil((COOLDOWN_MS - (Date.now() - Number(lastSent))) / 1000)
+        return `Please wait ${remainingSec}s before sending another message.`
+      }
+    } catch {
+      // If localStorage is disabled or blocked, skip cooldown check gracefully
+    }
+    return null
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    setErrorMessage('')
+
+    // 1. Honeypot check: If bot filled hidden 'website' field, silently succeed without sending email
+    if (formData.website) {
+      setStatus('success')
+      setFormData({ name: '', email: '', message: '', website: '' })
+      return
+    }
+
+    // 2. Cooldown check
+    const cooldownError = checkCooldown()
+    if (cooldownError) {
+      setErrorMessage(cooldownError)
+      return
+    }
+
+    // 3. Strict Validation using validateContact helper
+    const validation = validateContact(formData)
+    if (!validation.valid) {
+      setErrorMessage(validation.error)
+      return
+    }
+
+    const { name: nameClean, email: emailClean, message: messageClean } = validation.data
+
     setStatus('submitting')
 
     gsap.to(btnRef.current, {
@@ -77,20 +120,24 @@ function ContactForm() {
             import.meta.env.VITE_EMAILJS_SERVICE_ID,
             import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
             {
-              from_name: formData.name,
-              from_email: formData.email,
-              message: formData.message,
+              from_name: nameClean,
+              from_email: emailClean,
+              message: messageClean,
             },
             import.meta.env.VITE_EMAILJS_PUBLIC_KEY
           )
           .then(() => {
+            try {
+              localStorage.setItem('contact_form_last_sent', Date.now().toString())
+            } catch {
+              // Ignore storage errors
+            }
             setStatus('success')
-            setFormData({ name: '', email: '', message: '' })
+            setFormData({ name: '', email: '', message: '', website: '' })
           })
-          .catch((err) => {
-            console.error('EmailJS error:', err)
+          .catch(() => {
             setStatus('idle')
-            alert('Something went wrong. Please try again.')
+            setErrorMessage('Unable to send message right now. Please try again later or email directly.')
           })
       },
     })
@@ -99,15 +146,56 @@ function ContactForm() {
   return (
     <section ref={sectionRef} className="relative px-6 py-16 md:px-12 md:py-24">
       <form onSubmit={handleSubmit} className="max-w-2xl">
+        {/* Hidden Honeypot Field for Spam Bot Protection */}
+        <div className="absolute -left-[9999px] top-0 opacity-0" aria-hidden="true">
+          <input
+            type="text"
+            name="website"
+            tabIndex="-1"
+            autoComplete="off"
+            value={formData.website}
+            onChange={handleChange}
+          />
+        </div>
+
         <div className="form-field-wrap">
-          <FormField label="Name" name="name" value={formData.name} onChange={handleChange} />
+          <FormField
+            label="Name"
+            name="name"
+            required
+            maxLength={100}
+            value={formData.name}
+            onChange={handleChange}
+          />
         </div>
         <div className="form-field-wrap">
-          <FormField label="Email" name="email" type="email" value={formData.email} onChange={handleChange} />
+          <FormField
+            label="Email"
+            name="email"
+            type="email"
+            required
+            maxLength={100}
+            value={formData.email}
+            onChange={handleChange}
+          />
         </div>
         <div className="form-field-wrap">
-          <FormField label="Message" name="message" as="textarea" value={formData.message} onChange={handleChange} />
+          <FormField
+            label="Message"
+            name="message"
+            as="textarea"
+            required
+            maxLength={2000}
+            value={formData.message}
+            onChange={handleChange}
+          />
         </div>
+
+        {errorMessage && (
+          <p className="mt-4 text-sm text-red-400" role="alert">
+            {errorMessage}
+          </p>
+        )}
 
         <button
           ref={btnRef}

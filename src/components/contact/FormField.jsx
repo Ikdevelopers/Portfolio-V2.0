@@ -2,7 +2,7 @@ import { useRef, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../../lib/gsap'
 
-function FormField({ label, name, type = 'text', value, onChange, as = 'input' }) {
+function FormField({ label, name, type = 'text', value, onChange, as = 'input', required = false, maxLength }) {
   const underlineRef = useRef(null)
   const labelRef = useRef(null)
   const isFocused = useRef(false)
@@ -74,6 +74,8 @@ function FormField({ label, name, type = 'text', value, onChange, as = 'input' }
         type={as === 'input' ? type : undefined}
         rows={as === 'textarea' ? 4 : undefined}
         autoComplete={autoCompleteMap[name] || 'off'}
+        required={required}
+        maxLength={maxLength}
         value={value}
         onChange={onChange}
         onFocus={handleFocus}
